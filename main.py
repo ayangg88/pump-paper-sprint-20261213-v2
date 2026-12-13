@@ -272,10 +272,11 @@ class Bot:
                         coin.price,
                         mint in self.filler_mints,
                     )
+                    self.meta[mint].last_add_slot = slot
                     coin.entries += 1
                 else:
                     meta.last_add_price = coin.price
-                    meta.last_add_slot = fill.get("slot", slot)
+                    meta.last_add_slot = slot
             elif fill.get("side") == "sell" and mint not in held:
                 self.meta.pop(mint, None)
                 coin.cooldown_until = slot + 181
